@@ -51,7 +51,7 @@ export function AppointmentBooking({ className = '' }: AppointmentBookingProps) 
       address: 'HBR Layout, Hennur Road, Bengaluru - 560043',
       availableAt: 'Monday to Saturday, 9:30 am – 4:00 pm',
       website: 'https://www.sparshhospital.com/doctors/dr-kedar-hibare/',
-      mapLink: 'https://maps.google.com',
+      mapLink: 'https://www.google.com/maps/search/?api=1&query=SPARSH+Hospital+Hennur+Road+Bengaluru',
       description: 'Multi-specialty hospital with comprehensive pulmonology care and advanced diagnostic services'
     },
   ]

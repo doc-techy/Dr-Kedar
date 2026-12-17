@@ -10,9 +10,9 @@ export default function JsonLd() {
     "alternateName": "Dr. Kedar Hibare - Interventional Pulmonologist",
     "jobTitle": "Lead Consultant - Clinical & Interventional Pulmonologist",
     "description": "Expert Interventional Pulmonologist specializing in minimally invasive procedures for complex respiratory conditions, EBUS procedures, thoracic oncology, and airway interventions. First in India to complete Interventional Pulmonology & Thoracic Oncology Fellowship.",
-    "url": "https://www.drkedarhibare.com",
-    "image": "https://www.drkedarhibare.com/images/Dr-Kedar-Hibare-01.jpeg",
-    "telephone": "+91-80-6122-2000",
+    "url": "https://www.lungfocus.com",
+    "image": "https://www.lungfocus.com/images/Dr-Kedar-Hibare-01.jpeg",
+    "telephone": "+91-80500-35925",
     "email": "info@drkedarhibare.com",
     "address": {
       "@type": "PostalAddress",
@@ -84,14 +84,11 @@ export default function JsonLd() {
     ],
     "sameAs": [
       "https://www.sparshhospital.com/doctors/dr-kedar-hibare/",
-      "https://www.researchgate.net/profile/Kedar-Hibare-2"
-      // Add more URLs as they become available:
-      // - LinkedIn profile URL
-      // - Twitter/X profile URL
-      // - Facebook page URL
-      // - Instagram profile URL
-      // - Other hospital profile pages
-      // - Professional association member pages
+      "https://www.researchgate.net/profile/Kedar-Hibare-2",
+      "https://www.linkedin.com/in/drkedarhibare",
+      "https://www.facebook.com/kedar.hibare",
+      "https://www.instagram.com/kedarhibare",
+      "https://www.youtube.com/@kedarhibare"
     ]
   }
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Book Appointment | Dr. Kedar Hibare",
-  description: "Schedule a consultation with Dr. Kedar Hibare at SPARSH Hospital or other clinics in Bangalore.",
+  description: "Book a consultation with Dr. Kedar Hibare at Child Central, Koramangala, or SPARSH Hospital, Hennur Road, Bengaluru.",
   alternates: {
     canonical: '/book-appointment',
   },
