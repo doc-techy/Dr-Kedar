@@ -40,7 +40,7 @@ export default function SmokingCessationBlogPost() {
       <Header />
 
       <main className={`relative pt-32 pb-20 ${isDarkMode ? 'bg-gradient-to-br from-blue-500/10 to-purple-500/10' : 'bg-gradient-to-br from-blue-50 to-purple-50'}`}>
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="blog-article max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link
             href="/blog"
             className={`inline-flex items-center mb-8 transition-colors ${

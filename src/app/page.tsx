@@ -3,8 +3,6 @@ import Header from '@/components/Header'
 import HeroSection from '@/components/HeroSection'
 import ServicesSection from '@/components/ServicesSection'
 import AchievementsSection from '@/components/AchievementsSection'
-import BookingSection from '@/components/BookingSection'
-import FaqSection from '@/components/FaqSection'
 import Footer from '@/components/Footer'
 import SectionBackground from '@/components/SectionBackground'
 import { useTheme } from '@/contexts/ThemeContext'
@@ -36,8 +34,6 @@ function HomeContent() {
         <HeroSection />
         <ServicesSection />
         <AchievementsSection />
-        {/* <BookingSection /> */}
-        <FaqSection />
       </main>
       
       <Footer />

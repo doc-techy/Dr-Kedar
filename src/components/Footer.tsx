@@ -101,7 +101,6 @@ export default function Footer() {
               <p>• Interventional Pulmonology</p>
               <p>• Thoracic Oncology</p>
               <p>• Interstitial Lung Diseases</p>
-              <p className={`${isDarkMode ? 'text-blue-400' : 'text-blue-300'} mt-2`}>First in India - IAB Fellowship</p>
             </div>
           </div>
           
