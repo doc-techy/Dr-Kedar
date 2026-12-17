@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { ThemeProvider } from '@/contexts/ThemeContext';
 import JsonLd from '@/components/JsonLd';
+import Analytics from '@/components/Analytics';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -54,6 +55,11 @@ export const metadata: Metadata = {
   },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || 'google-site-verification-code',
+    // Bing Webmaster Tools: set NEXT_PUBLIC_BING_SITE_VERIFICATION to the
+    // content value of the msvalidate.01 tag Bing gives you.
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
   },
 };
 
@@ -66,6 +72,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <JsonLd />
+        <Analytics />
         <ThemeProvider>
           {children}
         </ThemeProvider>

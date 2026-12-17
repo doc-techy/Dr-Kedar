@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import img from '../../public/images/Dr-Kedar-Hibare-01.jpeg'
 import { useTheme } from '@/contexts/ThemeContext'
+import PhoneLink from '@/components/PhoneLink'
 
 export default function HeroSection() {
   const { isDarkMode } = useTheme()
@@ -72,8 +73,8 @@ export default function HeroSection() {
                   </svg>
                 </span>
               </Link>
-              <a 
-                href="tel:08061222000"
+              <PhoneLink 
+                href="tel:8050035925"
                 className={`border-2 ${isDarkMode ? 'border-gray-600 hover:border-blue-400 text-gray-300 hover:text-blue-400' : 'border-gray-400 hover:border-blue-600 text-gray-700 hover:text-blue-600'} px-6 sm:px-8 py-3 sm:py-4 font-semibold text-base sm:text-lg transition-all duration-300 group`}
               >
                 <span className="flex items-center justify-center gap-2 sm:gap-3">
@@ -82,7 +83,7 @@ export default function HeroSection() {
                   </svg>
                   Call Now
                 </span>
-              </a>
+              </PhoneLink>
             </div>
           </div>
           

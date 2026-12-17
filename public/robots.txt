@@ -1,20 +1,21 @@
-# robots.txt for Dr. Kedar Hibare Website
+# robots.txt for Dr. Kedar Hibare Website (lungfocus.com)
 
 User-agent: *
 Allow: /
-
-# Sitemap
-Sitemap: https://www.lungfocus.com/sitemap.xml
-
-# Disallow admin pages
-User-agent: *
 Disallow: /admin/
 Disallow: /api/
 
-# Allow all search engines
+# Explicit rules for major search engines.
+# Each group repeats the Disallow rules because a crawler that has its own
+# group ignores the "*" group.
 User-agent: Googlebot
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 
+Sitemap: https://www.lungfocus.com/sitemap.xml

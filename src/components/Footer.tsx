@@ -1,6 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { useTheme } from '@/contexts/ThemeContext'
+import PhoneLink from '@/components/PhoneLink'
 
 export default function Footer() {
   const { isDarkMode } = useTheme()
@@ -20,17 +21,17 @@ export default function Footer() {
               <p>📍 717/1, 16th Main, 6th B Cross Road, Koramangala 3rd Block, Bengaluru 560034, Karnataka</p>
               <p className="pt-2">For appointments call</p>
               <p>
-                <a href="tel:8050035925" className="hover:text-white transition-colors">📞 80500 35925</a>
+                <PhoneLink href="tel:8050035925" className="hover:text-white transition-colors">📞 80500 35925</PhoneLink>
               </p>
               <p>
-                <a href="tel:08040933525" className="hover:text-white transition-colors">📞 080 4093 3525</a>
+                <PhoneLink href="tel:08040933525" className="hover:text-white transition-colors">📞 080 4093 3525</PhoneLink>
               </p>
               <p>Monday to Friday, 5:00 pm – 7:30 pm</p>
               <p className={`pt-3 font-medium ${isDarkMode ? 'text-blue-400' : 'text-blue-300'}`}>Lead Consultant - Clinical & Interventional Pulmonologist</p>
               <p>🏥 SPARSH Hospital, Hennur Road</p>
               <p>📍 HBR Layout, Hennur Road, Bengaluru - 560043</p>
               <p>
-                <a href="tel:08061222000" className="hover:text-white transition-colors">📞 080 61 222 000</a>
+                <PhoneLink href="tel:08061222000" className="hover:text-white transition-colors">📞 080 61 222 000</PhoneLink>
               </p>
               <p>Monday to Saturday, 9:30 am – 4:00 pm</p>
               <p className="pt-3">🌐 Languages: English, Hindi, Kannada</p>

@@ -3,6 +3,8 @@
 import { useState } from 'react'
 import { Calendar, Clock, MapPin, CheckCircle, Navigation, User, Phone, Mail } from 'lucide-react'
 import { useTheme } from '@/contexts/ThemeContext'
+import { trackEvent } from '@/lib/gtag'
+import PhoneLink from '@/components/PhoneLink'
 
 interface AppointmentBookingProps {
   className?: string
@@ -12,7 +14,7 @@ interface ClinicLocation {
   name: string
   address: string
   availableAt: string
-  phone: string | string[]
+  callNumber?: string
   mapLink: string
   description: string
   website?: string
@@ -39,7 +41,7 @@ export function AppointmentBooking({ className = '' }: AppointmentBookingProps) 
       name: 'Child Central',
       address: '717/1, 16th Main, 6th B Cross Rd, Koramangala 3rd Block, Bengaluru 560034, Karnataka',
       availableAt: 'Monday to Friday, 5:00 pm – 7:30 pm',
-      phone: ['80500 35925', '080 4093 3525'],
+      callNumber: '8050035925',
       mapLink: 'https://maps.app.goo.gl/oBE6DvKpExG5GXwM9?g_st=iw',
       description: 'Evening clinic in Koramangala for appointments',
       bookingUrl: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ38mrlL_bXxaDY5Mz4F7Ka2pdKFlWB1J0KLfLloqJ_rGIEmMMSrwFw_kTd0Ylip4a3de3yG2IDn?gv=true',
@@ -48,7 +50,6 @@ export function AppointmentBooking({ className = '' }: AppointmentBookingProps) 
       name: 'SPARSH Hospital',
       address: 'HBR Layout, Hennur Road, Bengaluru - 560043',
       availableAt: 'Monday to Saturday, 9:30 am – 4:00 pm',
-      phone: '080 61 222 000',
       website: 'https://www.sparshhospital.com/doctors/dr-kedar-hibare/',
       mapLink: 'https://maps.google.com',
       description: 'Multi-specialty hospital with comprehensive pulmonology care and advanced diagnostic services'
@@ -95,6 +96,8 @@ export function AppointmentBooking({ className = '' }: AppointmentBookingProps) 
       })
       
       if (response.ok) {
+        // Conversion: a booking request was accepted by the server.
+        trackEvent('generate_lead', { lead_source: 'appointment_form' })
         setSubmitted(true)
         setTimeout(() => {
           handleCloseModal()
@@ -167,30 +170,19 @@ export function AppointmentBooking({ className = '' }: AppointmentBookingProps) 
                       </div>
                     </div>
 
-                    <div className="flex items-start space-x-2 sm:space-x-3">
-                      <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-600 mt-0.5 sm:mt-1 flex-shrink-0" />
-                      <div>
-                      <h4 className={`font-semibold ${isDarkMode ? 'text-white' : 'text-gray-900'} text-xs sm:text-sm`}>Phone</h4>
-                      {Array.isArray(hospital.phone) ? (
-                        hospital.phone.map((number) => (
-                          <p key={number} className={`${isDarkMode ? 'text-gray-300' : 'text-gray-600'} text-xs sm:text-sm`}>
-                            <a href={`tel:${number.replace(/\s/g, '')}`} className="hover:underline">{number}</a>
-                          </p>
-                        ))
-                      ) : hospital.phone ? (
-                        <p className={`${isDarkMode ? 'text-gray-300' : 'text-gray-600'} text-xs sm:text-sm`}>
-                          <a href={`tel:${hospital.phone.replace(/\s/g, '')}`} className="hover:underline">{hospital.phone}</a>
-                        </p>
-                      ) : (
-                        <p className={`${isDarkMode ? 'text-gray-300' : 'text-gray-600'} text-xs sm:text-sm`}>See website for contact</p>
-                      )}
-                      
-                      </div>
-                    </div>
                   </div>
 
                   {/* Contact/Appointment CTA */}
-                  <div className="text-center mt-auto flex-shrink-0">
+                  <div className="text-center mt-auto flex-shrink-0 space-y-2">
+                    {hospital.callNumber && (
+                      <PhoneLink
+                        href={`tel:${hospital.callNumber}`}
+                        className={`inline-flex items-center px-4 sm:px-5 py-2 sm:py-2.5 border-2 font-semibold rounded-lg transition-all duration-300 text-xs sm:text-sm w-full justify-center ${isDarkMode ? 'border-blue-400 text-blue-300 hover:bg-blue-400/10' : 'border-blue-600 text-blue-700 hover:bg-blue-50'}`}
+                      >
+                        <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2" />
+                        Call Now
+                      </PhoneLink>
+                    )}
                     {hospital.bookingUrl ? (
                       <a
                         href={hospital.bookingUrl}

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import PhoneLink from '@/components/PhoneLink'
 
 export default function BookingSection() {
   return (
@@ -72,7 +73,7 @@ export default function BookingSection() {
                       </svg>
                     </span>
                   </Link>
-                  <a 
+                  <PhoneLink 
                     href="tel:08061222000"
                     className="border-2 border-gray-300 hover:border-blue-600 text-gray-700 hover:text-blue-600 px-8 py-4 font-semibold transition-all duration-300 group"
                   >
@@ -82,7 +83,7 @@ export default function BookingSection() {
                       </svg>
                       Call Now
                     </span>
-                  </a>
+                  </PhoneLink>
                 </div>
               </div>
             </div>
